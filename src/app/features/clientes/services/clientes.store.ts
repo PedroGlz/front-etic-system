@@ -125,8 +125,8 @@ export class ClientesStore {
   private createForm(record?: Cliente): ClienteForm {
     return new FormGroup({
       businessName: new FormControl(record?.businessName ?? '', { nonNullable: true, validators: [Validators.required, Validators.maxLength(300)] }),
-      commercialName: new FormControl(record?.commercialName ?? '', { nonNullable: true, validators: [Validators.required, Validators.maxLength(300)] }),
-      rfc: new FormControl(record?.rfc ?? '', { nonNullable: true, validators: [Validators.required, Validators.maxLength(50)] }),
+      commercialName: new FormControl(record?.commercialName ?? '', { nonNullable: true, validators: [Validators.maxLength(300)] }),
+      rfc: new FormControl(record?.rfc ?? '', { nonNullable: true, validators: [Validators.maxLength(50)] }),
     });
   }
 

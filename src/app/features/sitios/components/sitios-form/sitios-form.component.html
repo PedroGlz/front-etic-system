@@ -19,9 +19,9 @@
       </div>
 
       <div class="form-field">
-        <label for="siteGroupId">Grupo de sitios</label>
+        <label for="siteGroupId">Grupo de sitios <strong>*</strong></label>
         <select id="siteGroupId" formControlName="siteGroupId">
-          <option value="">Sin grupo</option>
+          <option value="">Selecciona una opción</option>
           @for (group of store().siteGroupOptions(); track group.id) {
             <option [value]="group.id">{{ group.name }}</option>
           }
@@ -81,8 +81,12 @@
 
     @if (store().form.controls.name.touched && store().form.controls.name.hasError('pattern')) {
       <small>El nombre del sitio contiene caracteres no permitidos.</small>
-    } @else if (store().isInvalid('clientId') || store().isInvalid('name')) {
-      <small>Cliente y sitio son obligatorios.</small>
+    } @else if (store().isInvalid('clientId')) {
+      <small>El cliente es obligatorio.</small>
+    } @else if (store().isInvalid('siteGroupId')) {
+      <small>El grupo de sitios es obligatorio.</small>
+    } @else if (store().isInvalid('name')) {
+      <small>El sitio es obligatorio.</small>
     }
 
     <div class="dialog-actions">

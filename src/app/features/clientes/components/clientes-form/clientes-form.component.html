@@ -16,19 +16,13 @@
     </div>
 
     <div class="form-field">
-      <label for="commercialName">Nombre comercial <strong>*</strong></label>
+      <label for="commercialName">Nombre comercial</label>
       <input pInputText id="commercialName" maxlength="300" formControlName="commercialName" />
-      @if (store().isInvalid('commercialName')) {
-        <small>El nombre comercial es obligatorio.</small>
-      }
     </div>
 
     <div class="form-field">
-      <label for="rfc">RFC <strong>*</strong></label>
+      <label for="rfc">RFC</label>
       <input pInputText id="rfc" maxlength="50" formControlName="rfc" />
-      @if (store().isInvalid('rfc')) {
-        <small>El RFC es obligatorio.</small>
-      }
     </div>
 
     <div class="dialog-actions">

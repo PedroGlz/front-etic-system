@@ -156,7 +156,7 @@ export class SitiosStore {
       .filter((contact) => contact.name !== null || contact.role !== null);
     return {
       ...values,
-      siteGroupId: this.blankToNull(values.siteGroupId),
+      siteGroupId: values.siteGroupId,
       description: this.blankToNull(values.description),
       address: this.blankToNull(values.address),
       neighborhood: this.blankToNull(values.neighborhood),
@@ -169,7 +169,7 @@ export class SitiosStore {
   private createForm(record?: Sitio): SitioForm {
     return new FormGroup({
       clientId: new FormControl(record?.clientId ?? '', { nonNullable: true, validators: [Validators.required] }),
-      siteGroupId: new FormControl(record?.siteGroupId ?? '', { nonNullable: true }),
+      siteGroupId: new FormControl(record?.siteGroupId ?? '', { nonNullable: true, validators: [Validators.required] }),
       name: new FormControl(record?.name ?? '', { nonNullable: true, validators: [Validators.required, Validators.maxLength(300), Validators.pattern(SITE_NAME_PATTERN)] }),
       description: new FormControl(record?.description ?? '', { nonNullable: true, validators: [Validators.maxLength(1000)] }),
       address: new FormControl(record?.address ?? '', { nonNullable: true, validators: [Validators.maxLength(500)] }),
